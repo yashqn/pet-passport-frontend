@@ -5,7 +5,14 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { formatAgeFromDob, formatMonthYear, formatStampDate, PetAvatar } from "@/components/pet-avatar";
-import { createPet, fetchMyPets, readOfflinePassports } from "@/lib/api";
+import {
+  addMedication,
+  addVaccination,
+  addWeightLog,
+  createPet,
+  fetchMyPets,
+  readOfflinePassports,
+} from "@/lib/api";
 import type { PetSummary } from "@/lib/types";
 
 export default function DashboardPage() {
@@ -87,6 +94,68 @@ export default function DashboardPage() {
     }
   }
 
+  async function handleLoadSamplePet() {
+    setError(null);
+    setBusy(true);
+    try {
+      const sample = await createPet({
+        name: "Biscuit",
+        species: "dog",
+        breed: "Beagle",
+        sex: "male",
+        neutered: true,
+        dob: "2023-06-14",
+        weightKg: 12.4,
+        microchipNumber: "900118001234417",
+        microchipRegistry: "PetLink ISO Registry",
+        allergies: ["Chicken"],
+        primaryVetName: "Dr. Anita Rao",
+        primaryClinicName: "Indiranagar Paws & Whiskers Clinic",
+        emergencyContactName: user?.displayName || "Pet Parent",
+        emergencyContactPhone: user?.phone || "+91 98765 43210",
+      });
+      await Promise.all([
+        addVaccination(sample.id, {
+          vaccineName: "Rabies",
+          category: "rabies",
+          administeredDate: "2026-01-14",
+          nextDueDate: "2027-01-14",
+          batchNumber: "RB-2601",
+          vetName: "Dr. Anita Rao",
+          clinicName: "Indiranagar Paws & Whiskers Clinic",
+        }),
+        addVaccination(sample.id, {
+          vaccineName: "DHPPi",
+          category: "core",
+          administeredDate: "2026-03-02",
+          nextDueDate: "2027-03-02",
+          batchNumber: "DH-9914",
+          vetName: "Dr. Anita Rao",
+          clinicName: "Indiranagar Paws & Whiskers Clinic",
+        }),
+        addMedication(sample.id, {
+          name: "Quarterly Deworming",
+          careType: "deworming",
+          dosage: "1 chewable tablet",
+          frequency: "Every 3 months",
+          startDate: "2026-10-10",
+          nextDueDate: "2027-01-10",
+        }),
+        addWeightLog(sample.id, {
+          weightKg: 11.9,
+          recordedDate: "2026-06-15",
+          bcsScore: 5,
+          notes: "Summer checkup",
+        }),
+      ]);
+      router.push(`/pets/${sample.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not create sample pet.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const allAlerts = pets.flatMap((p) =>
     (p.dueSoonAlerts ?? []).map((a) => ({
       petId: p.id,
@@ -144,6 +213,34 @@ export default function DashboardPage() {
       {error && (
         <div className="alert alert-error" style={{ marginBottom: 18 }}>
           {error}
+        </div>
+      )}
+
+      {/* Quick Stats Ribbon */}
+      {pets.length > 0 && (
+        <div className="grid-4" style={{ marginBottom: 22 }}>
+          <div className="card-subtle">
+            <div style={{ fontSize: "0.76rem", color: "var(--ink-muted)" }}>Pet Passports</div>
+            <div style={{ fontSize: "1.55rem", fontWeight: 800, marginTop: 2 }}>{pets.length}</div>
+          </div>
+          <div className="card-subtle">
+            <div style={{ fontSize: "0.76rem", color: "var(--ink-muted)" }}>Care Reminders</div>
+            <div style={{ fontSize: "1.55rem", fontWeight: 800, marginTop: 2, color: allAlerts.length ? "var(--amber-ink)" : undefined }}>
+              {allAlerts.length}
+            </div>
+          </div>
+          <div className="card-subtle">
+            <div style={{ fontSize: "0.76rem", color: "var(--ink-muted)" }}>Saved Offline</div>
+            <div style={{ fontSize: "1.55rem", fontWeight: 800, marginTop: 2, color: "var(--stamp-ink)" }}>
+              {offlineCount}
+            </div>
+          </div>
+          <div className="card-subtle">
+            <div style={{ fontSize: "0.76rem", color: "var(--ink-muted)" }}>Lost SOS Active</div>
+            <div style={{ fontSize: "1.55rem", fontWeight: 800, marginTop: 2, color: pets.some((p) => p.isLost) ? "var(--danger-ink)" : undefined }}>
+              {pets.filter((p) => p.isLost).length}
+            </div>
+          </div>
         </div>
       )}
 
@@ -305,9 +402,19 @@ export default function DashboardPage() {
           <p style={{ color: "var(--ink-muted)", maxWidth: 420, margin: "0 auto 20px" }}>
             Start a Health Passport with their microchip, allergies, vaccines, and care schedule.
           </p>
-          <button type="button" className="btn btn-primary" onClick={() => setShowAdd(true)}>
-            + Add your first pet
-          </button>
+          <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+            <button type="button" className="btn btn-primary" onClick={() => setShowAdd(true)}>
+              + Add your first pet
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              disabled={busy}
+              onClick={handleLoadSamplePet}
+            >
+              {busy ? "Creating Biscuit…" : "🐶 Try Sample Passport (Biscuit)"}
+            </button>
+          </div>
         </div>
       ) : (
         <div className="grid-2">
@@ -315,7 +422,7 @@ export default function DashboardPage() {
             <Link
               key={pet.id}
               href={`/pets/${pet.id}`}
-              className="card"
+              className="card card-interactive"
               style={{ display: "flex", flexDirection: "column", gap: 16 }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>

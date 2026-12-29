@@ -3,13 +3,21 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 
-export function QrCodeBadge({ value, size = 148 }: { value: string; size?: number }) {
+export function QrCodeBadge({
+  value,
+  size = 148,
+  downloadFileName,
+}: {
+  value: string;
+  size?: number;
+  downloadFileName?: string;
+}) {
   const [dataUrl, setDataUrl] = useState<string>("");
 
   useEffect(() => {
     let active = true;
     void QRCode.toDataURL(value, {
-      width: size * 2,
+      width: size * 3,
       margin: 2,
       color: { dark: "#1d1b20", light: "#ffffff" },
     })
@@ -28,7 +36,7 @@ export function QrCodeBadge({ value, size = 148 }: { value: string; size?: numbe
         style={{
           width: size,
           height: size,
-          borderRadius: 14,
+          borderRadius: 16,
           background: "#fff",
           display: "flex",
           alignItems: "center",
@@ -43,19 +51,31 @@ export function QrCodeBadge({ value, size = 148 }: { value: string; size?: numbe
   }
 
   return (
-    <img
-      src={dataUrl}
-      alt={`QR code for ${value}`}
-      width={size}
-      height={size}
-      style={{
-        width: size,
-        height: size,
-        borderRadius: 14,
-        background: "#ffffff",
-        padding: 4,
-        border: "1px solid var(--line)",
-      }}
-    />
+    <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+      <img
+        src={dataUrl}
+        alt={`QR code for ${value}`}
+        width={size}
+        height={size}
+        style={{
+          width: size,
+          height: size,
+          borderRadius: 16,
+          background: "#ffffff",
+          padding: 6,
+          border: "1px solid var(--line)",
+          boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
+        }}
+      />
+      {downloadFileName && (
+        <a
+          href={dataUrl}
+          download={downloadFileName}
+          className="btn btn-soft btn-sm no-print"
+        >
+          ⬇ Download Collar QR PNG
+        </a>
+      )}
+    </div>
   );
 }

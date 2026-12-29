@@ -561,18 +561,32 @@ export default function PetDetailPage() {
               <div style={{ fontWeight: 800, fontSize: "1.05rem" }}>
                 Scannable Collar &amp; Clinic QR Passport
               </div>
-              <QrCodeBadge value={publicPassportUrl} size={168} />
-              <div style={{ fontSize: "0.84rem", color: "var(--ink-muted)", wordBreak: "break-all" }}>
+              <QrCodeBadge
+                value={publicPassportUrl}
+                size={168}
+                downloadFileName={`${pet.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-collar-qr.png`}
+              />
+              <div style={{ fontSize: "0.82rem", color: "var(--ink-muted)", wordBreak: "break-all" }}>
                 {publicPassportUrl}
               </div>
               <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--ink-muted)", lineHeight: 1.5 }}>
                 Vets, boarding kennels, airlines, or good Samaritans can scan this QR code to verify
                 immunizations, allergies, and emergency phone without seeing private vault files.
               </p>
-              <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
                 <Link href={`/p/${pet.passportCode}`} className="btn btn-primary btn-sm">
                   Open Public Passport
                 </Link>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(publicPassportUrl);
+                    notify("Public Passport link copied!");
+                  }}
+                >
+                  📋 Copy Link
+                </button>
                 <button type="button" className="btn btn-outline btn-sm" onClick={handleSaveOffline}>
                   Save Offline Copy
                 </button>
@@ -580,11 +594,14 @@ export default function PetDetailPage() {
             </div>
 
             <div className="card-subtle">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                 <strong>✈️ Travel Readiness Score</strong>
                 <span className={`pill ${bundle.travelReadiness.score === 100 ? "pill-green" : "pill-amber"}`}>
                   {bundle.travelReadiness.score}%
                 </span>
+              </div>
+              <div className="progress-track" style={{ marginBottom: 12 }}>
+                <div className="progress-fill" style={{ width: `${bundle.travelReadiness.score}%` }} />
               </div>
               {bundle.travelReadiness.checks.map((chk) => (
                 <div key={chk.key} style={{ fontSize: "0.86rem", marginBottom: 8 }}>
@@ -1068,6 +1085,9 @@ export default function PetDetailPage() {
               <span className={`pill ${bundle.travelReadiness.score === 100 ? "pill-green" : "pill-amber"}`}>
                 {bundle.travelReadiness.score}% Ready
               </span>
+            </div>
+            <div className="progress-track">
+              <div className="progress-fill" style={{ width: `${bundle.travelReadiness.score}%` }} />
             </div>
 
             {bundle.travelReadiness.checks.map((chk) => (

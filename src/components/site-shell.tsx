@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "./auth-provider";
 import { SplashIntro, triggerReplayIntro } from "./splash-intro";
 
@@ -23,6 +23,18 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isOffline, setIsOffline] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setIsOffline(!window.navigator.onLine);
+    sync();
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    return () => {
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
+  }, []);
 
   const navItems = [
     ...(user
@@ -41,6 +53,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
         ]),
   ];
 
+  const bottomTabs = [
+    { href: user ? (isVet ? "/vet" : "/dashboard") : "/", icon: "🐾", label: user ? (isVet ? "Patients" : "Pets") : "Home" },
+    { href: "/clinics", icon: "🏥", label: "Clinics" },
+    { href: user ? "/messages" : "/register", icon: user ? "💬" : "✨", label: user ? "Chat" : "Start" },
+    { href: "/lost-pets", icon: "🚨", label: "SOS" },
+    { href: "/offline", icon: "✈️", label: "Offline" },
+  ];
+
   async function handleLogout() {
     await logout();
     router.push("/");
@@ -49,6 +69,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <SplashIntro />
+
+      {isOffline && (
+        <div className="offline-banner no-print" role="status">
+          <span>✈️ You&apos;re offline — your saved Health Passports are still ready to view.</span>
+          <Link href="/offline" className="btn btn-soft btn-sm">
+            Open Offline Passports →
+          </Link>
+        </div>
+      )}
+
       <header className="site-header">
         <div className="container header-inner">
           <Link href="/" className="brand-link">
@@ -150,7 +180,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         className="site-footer"
         style={{
           borderTop: "1px solid var(--line)",
-          padding: "24px 0",
+          padding: "26px 0",
           marginTop: 56,
           color: "var(--ink-muted)",
           fontSize: "0.86rem",
@@ -166,7 +196,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
             gap: 12,
           }}
         >
-          <div>PetCare Hub · Everyday pet care, digital Health Passports &amp; clinic visits</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span className="paw-badge" style={{ width: 26, height: 26, borderRadius: 8 }}>
+              <PawIcon size={14} />
+            </span>
+            <span>PetCare Hub · Everyday pet care, digital Health Passports &amp; clinic visits</span>
+          </div>
           <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <Link href="/clinics">Verified Clinics</Link>
             <Link href="/lost-pets">Lost Pet SOS</Link>
@@ -181,6 +216,23 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+
+      {/* Mobile Bottom Tab Bar for One-Handed Clinic & Travel Use */}
+      <nav className="mobile-bottom-nav no-print" aria-label="Mobile quick navigation">
+        {bottomTabs.map((t) => {
+          const isActive = t.href === "/" ? pathname === "/" : pathname.startsWith(t.href);
+          return (
+            <Link
+              key={t.href}
+              href={t.href}
+              className={`mobile-bottom-item${isActive ? " active" : ""}`}
+            >
+              <span style={{ fontSize: "1.1rem", lineHeight: 1 }}>{t.icon}</span>
+              <span>{t.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }
