@@ -1,0 +1,10 @@
+{
+  "name": "PetCare Hub — Pet Passport",
+  "short_name": "PetCare Hub",
+  "description": "One living health record per pet and a direct line to your veterinarian.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#141218",
+  "theme_color": "#6750a4",
+  "categories": ["health", "medical", "lifestyle"]
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.vinext/
+dist/
+.cloudflare/
+.wrangler/
+*.tsbuildinfo
+.DS_Store

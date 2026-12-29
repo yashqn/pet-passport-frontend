@@ -1,0 +1,36 @@
+{
+  "name": "pet-passport-frontend",
+  "version": "1.0.0",
+  "description": "Pet Passport (PetCare Hub) web application on Next.js 16 + React 19 + vinext + Cloudflare Workers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "cf deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vinext/cloudflare": "^1.5.1",
+    "next": "^16.5.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "turnstile-edge-kit": "^0.1.0",
+    "vinext": "^1.4.9"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}
