@@ -39,6 +39,10 @@ function withSecurityHeaders(res: Response): Response {
   if (!headers.has("Content-Security-Policy")) {
     headers.set("Content-Security-Policy", FRONTEND_CSP);
   }
+  const contentType = headers.get("Content-Type") ?? "";
+  if (contentType.includes("text/html")) {
+    headers.set("Cache-Control", "no-cache, must-revalidate");
+  }
   return new Response(res.body, {
     status: res.status,
     statusText: res.statusText,
