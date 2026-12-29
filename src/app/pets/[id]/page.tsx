@@ -148,7 +148,7 @@ export default function PetDetailPage() {
     try {
       await uploadPetAvatar(bundle.pet.id, file);
       await load();
-      notify("Pet photo updated in Cloudflare R2!");
+      notify("Pet photo updated!");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -250,7 +250,7 @@ export default function PetDetailPage() {
       setDocTitle("");
       setDocFile(null);
       await load();
-      notify("Health document vaulted securely in R2.");
+      notify("Health document saved to your private vault.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -912,7 +912,7 @@ export default function PetDetailPage() {
       {tab === "vault" && (
         <div className="grid-2" style={{ alignItems: "start" }}>
           <form onSubmit={handleDocUpload} className="card" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <h2 style={{ margin: 0, fontSize: "1.18rem" }}>Upload to Private R2 Health Vault</h2>
+            <h2 style={{ margin: 0, fontSize: "1.18rem" }}>Upload to Private Health Vault</h2>
             <div className="field">
               <label>Document Title *</label>
               <input className="input" required value={docTitle} onChange={(e) => setDocTitle(e.target.value)} placeholder="CBC Blood Panel — Dec 2026" />
@@ -947,7 +947,7 @@ export default function PetDetailPage() {
               </label>
             )}
             <button type="submit" className="btn btn-primary" disabled={busy || !docFile}>
-              {busy ? "Uploading to R2…" : "Upload Document"}
+              {busy ? "Uploading document…" : "Upload Document"}
             </button>
           </form>
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useAuth } from "./auth-provider";
+import { SplashIntro, triggerReplayIntro } from "./splash-intro";
 
 function PawIcon({ size = 19 }: { size?: number }) {
   return (
@@ -47,6 +48,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+      <SplashIntro />
       <header className="site-header">
         <div className="container header-inner">
           <Link href="/" className="brand-link">
@@ -165,13 +167,17 @@ export function SiteShell({ children }: { children: ReactNode }) {
           }}
         >
           <div>PetCare Hub · Everyday pet care, digital Health Passports &amp; clinic visits</div>
-          <div style={{ display: "flex", gap: 16 }}>
+          <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <Link href="/clinics">Verified Clinics</Link>
             <Link href="/lost-pets">Lost Pet SOS</Link>
             <Link href="/offline">Offline Mode</Link>
-            <a href="https://pet-passport-admin.pages.dev" target="_blank" rel="noreferrer">
-              Admin Console
-            </a>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={triggerReplayIntro}
+            >
+              ▶ Replay Intro
+            </button>
           </div>
         </div>
       </footer>

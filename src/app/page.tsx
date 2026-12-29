@@ -32,7 +32,7 @@ export default function HomePage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <span className="pill pill-green">🐾 Digital Pet Passport</span>
-              <span className="pill pill-neutral">100% Cloudflare Edge</span>
+              <span className="pill pill-neutral">✈️ Offline &amp; Travel Ready</span>
             </div>
 
             <h1
@@ -84,8 +84,8 @@ export default function HomePage() {
             </div>
 
             <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--ink-muted)" }}>
-              Sign in with email, username, or Google — protected by Cloudflare Turnstile &amp;
-              encrypted edge storage.
+              Sign in with email, username, or Google — private, secure, and always ready for your
+              next clinic visit.
             </p>
 
             {/* Instant Public QR / Passport Lookup */}
@@ -228,7 +228,7 @@ export default function HomePage() {
               <div style={{ fontWeight: 700, marginBottom: 4 }}>📋 One record per pet</div>
               <p style={{ margin: 0, color: "var(--ink-muted)", lineHeight: 1.55 }}>
                 Keep vaccination history, weights, allergies, and notes for each pet. Store lab
-                reports, X-rays, and prescriptions privately in your R2 Health Vault.
+                reports, X-rays, and prescriptions privately in your Health Vault.
               </p>
             </div>
             <div>
@@ -254,8 +254,8 @@ export default function HomePage() {
             <div>
               <div style={{ fontWeight: 700, marginBottom: 4 }}>🔒 Your patients only</div>
               <p style={{ margin: 0, color: "var(--ink-muted)", lineHeight: 1.55 }}>
-                Scoped patient privacy enforced at the database layer — see only the pets whose
-                parents booked with you or granted access, and no one else&apos;s.
+                Strict patient privacy — see only the pets whose parents booked with you or granted
+                access, and no one else&apos;s.
               </p>
             </div>
             <div>
@@ -268,8 +268,8 @@ export default function HomePage() {
             <div>
               <div style={{ fontWeight: 700, marginBottom: 4 }}>💬 Real-time messages with context</div>
               <p style={{ margin: 0, color: "var(--ink-muted)", lineHeight: 1.55 }}>
-                Reply to parents over live Durable Object WebSockets and share clinical visit notes
-                as structured cards right inside the conversation.
+                Reply to parents in real time and share clinical visit notes as structured cards
+                right inside the conversation.
               </p>
             </div>
           </div>
@@ -283,8 +283,8 @@ export default function HomePage() {
             Built for real-world pet travel &amp; emergencies
           </h2>
           <p style={{ margin: "0 0 22px", color: "var(--ink-muted)" }}>
-            Everything essential for a complete digital Pet Passport, powered by Cloudflare D1, R2,
-            and Durable Objects.
+            Everything you need for clinic visits, domestic or international pet travel, and
+            emergency reunifications.
           </p>
 
           <div className="grid-3">
@@ -317,14 +317,14 @@ export default function HomePage() {
 
             <div className="card-subtle">
               <div className="pill pill-amber" style={{ marginBottom: 10 }}>
-                📈 Weight &amp; R2 Vault
+                📈 Weight &amp; Health Vault
               </div>
               <h3 style={{ margin: "0 0 6px", fontSize: "1.05rem" }}>
                 Vitals Timeline &amp; Private Vault
               </h3>
               <p style={{ margin: 0, color: "var(--ink-muted)", fontSize: "0.9rem", lineHeight: 1.55 }}>
                 Track weight trends, temperature, and Body Condition Score over time alongside
-                encrypted-at-rest PDFs, blood work, and insurance policies in Cloudflare R2.
+                private PDFs, blood work, prescriptions, and pet insurance policies.
               </p>
             </div>
           </div>

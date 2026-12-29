@@ -104,7 +104,7 @@ export default function MessagesPage() {
           </h1>
           <div style={{ fontSize: "0.86rem", color: "var(--ink-muted)" }}>
             Contextual conversations per pet with live Visit Note Cards ·{" "}
-            {wsConnected ? "🟢 Live Durable Object connected" : "Connecting…"}
+            {wsConnected ? "🟢 Live chat connected" : "Connecting…"}
           </div>
         </div>
         <Link href="/clinics" className="btn btn-outline btn-sm">

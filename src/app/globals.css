@@ -492,7 +492,8 @@ textarea {
 @media print {
   .site-header,
   .site-footer,
-  .no-print {
+  .no-print,
+  .pp-splash {
     display: none !important;
   }
   body {
@@ -505,4 +506,303 @@ textarea {
     border: 1px solid #bbb !important;
     background: #ffffff !important;
   }
+}
+
+/* ============================================================================
+   Cinematic HBO / Netflix-Inspired PetCare Hub Opening Splash Intro
+   ============================================================================ */
+.pp-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: radial-gradient(circle at 50% 46%, #241935 0%, #110d17 58%, #07050a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pp-splash-exit {
+  opacity: 0;
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+.pp-splash-flare {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(242, 177, 52, 0.42) 0%,
+    rgba(167, 139, 250, 0.24) 38%,
+    rgba(103, 80, 164, 0.1) 62%,
+    transparent 74%
+  );
+  animation: ppSplashFlare 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.pp-splash-beam {
+  position: absolute;
+  width: 3px;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(208, 188, 255, 0.12) 25%,
+    rgba(242, 177, 52, 0.92) 50%,
+    rgba(208, 188, 255, 0.12) 75%,
+    transparent 100%
+  );
+  filter: blur(1px);
+  animation: ppSplashBeam 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.pp-splash-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 177, 52, 0.42);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pp-splash-ring-1 {
+  width: 220px;
+  height: 220px;
+  animation: ppSplashRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+}
+
+.pp-splash-ring-2 {
+  width: 220px;
+  height: 220px;
+  border-color: rgba(208, 188, 255, 0.38);
+  animation: ppSplashRipple 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+}
+
+.pp-splash-ring-3 {
+  width: 220px;
+  height: 220px;
+  border-color: rgba(74, 222, 128, 0.3);
+  animation: ppSplashRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.82s forwards;
+}
+
+.pp-splash-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pp-splash-sparks span {
+  position: absolute;
+  bottom: 18%;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #ffd97d;
+  box-shadow: 0 0 12px #f2b134;
+  opacity: 0;
+  animation: ppSparkRise 2.6s ease-out infinite;
+}
+
+.pp-splash-sparks span:nth-child(1) { left: 26%; animation-delay: 0.2s; }
+.pp-splash-sparks span:nth-child(2) { left: 38%; animation-delay: 0.65s; width: 4px; height: 4px; background: #d0bcff; box-shadow: 0 0 12px #a78bfa; }
+.pp-splash-sparks span:nth-child(3) { left: 49%; animation-delay: 0.35s; }
+.pp-splash-sparks span:nth-child(4) { left: 59%; animation-delay: 0.9s; width: 6px; height: 6px; }
+.pp-splash-sparks span:nth-child(5) { left: 68%; animation-delay: 0.5s; width: 4px; height: 4px; background: #4ade80; box-shadow: 0 0 12px #34d399; }
+.pp-splash-sparks span:nth-child(6) { left: 75%; animation-delay: 1.05s; }
+
+.pp-splash-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.pp-splash-medallion {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: ppSplashLogoReveal 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.pp-splash-halo {
+  position: absolute;
+  inset: -5px;
+  border-radius: 46px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(242, 177, 52, 0.95),
+    rgba(208, 188, 255, 0.9),
+    rgba(74, 222, 128, 0.65),
+    rgba(103, 80, 164, 0.45),
+    rgba(242, 177, 52, 0.95)
+  );
+  filter: blur(1.2px);
+  animation: ppSlowSpin 6.5s linear infinite;
+}
+
+.pp-splash-logo-wrap {
+  position: relative;
+  z-index: 2;
+  width: 186px;
+  height: 186px;
+  border-radius: 42px;
+  background: radial-gradient(circle at 50% 38%, #271e38 0%, #151020 75%, #0b0811 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.72),
+    0 0 54px rgba(242, 177, 52, 0.36);
+}
+
+.pp-splash-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 22px rgba(242, 177, 52, 0.62));
+}
+
+.pp-splash-sheen {
+  position: absolute;
+  top: -30%;
+  left: -95%;
+  width: 65%;
+  height: 170%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(255, 236, 186, 0.72) 50%,
+    rgba(255, 255, 255, 0.06) 65%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  animation: ppSplashSheen 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+}
+
+.pp-splash-wordmark {
+  margin-top: 24px;
+  font-size: clamp(2.1rem, 5vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fef7ff;
+  text-shadow: 0 0 30px rgba(208, 188, 255, 0.45);
+  opacity: 0;
+  animation: ppSplashFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+}
+
+.pp-splash-subtitle {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #d0bcff;
+  letter-spacing: 0.38em;
+  opacity: 0;
+  animation: ppSplashTextIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.0s forwards;
+}
+
+.pp-splash-stamp {
+  margin-top: 18px;
+  padding: 5px 14px;
+  border-radius: 8px;
+  border: 2px solid #34d399;
+  background: rgba(20, 108, 67, 0.24);
+  color: #4ade80;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: ppSplashStampIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards;
+}
+
+.pp-splash-skip {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 205;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(208, 188, 255, 0.36);
+  background: rgba(20, 18, 24, 0.72);
+  color: #e6e0e9;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pp-splash-skip:hover {
+  background: rgba(103, 80, 164, 0.38);
+  border-color: #d0bcff;
+}
+
+@keyframes ppSlowSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ppSplashBeam {
+  0% { opacity: 0; transform: scaleY(0.05) scaleX(4); }
+  35% { opacity: 1; transform: scaleY(1) scaleX(1.2); }
+  100% { opacity: 0; transform: scaleY(1.2) scaleX(0.2); }
+}
+
+@keyframes ppSplashFlare {
+  0% { opacity: 0; transform: scale(0.15); }
+  45% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 0.68; transform: scale(1.3); }
+}
+
+@keyframes ppSplashRipple {
+  0% { opacity: 0.85; transform: scale(0.75); }
+  100% { opacity: 0; transform: scale(3.25); }
+}
+
+@keyframes ppSplashLogoReveal {
+  0% { opacity: 0; transform: scale(0.65); filter: blur(10px); }
+  65% { opacity: 1; transform: scale(1.04); filter: blur(0px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+}
+
+@keyframes ppSplashSheen {
+  0% { left: -95%; }
+  100% { left: 155%; }
+}
+
+@keyframes ppSplashTextIn {
+  0% { opacity: 0; letter-spacing: 0.52em; transform: translateY(10px); }
+  100% { opacity: 0.94; letter-spacing: 0.22em; transform: translateY(0); }
+}
+
+@keyframes ppSplashFadeUp {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ppSplashStampIn {
+  0% { opacity: 0; transform: scale(1.5) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+
+@keyframes ppSparkRise {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  25% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-220px) scale(0.25); }
 }

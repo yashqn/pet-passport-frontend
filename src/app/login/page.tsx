@@ -31,7 +31,7 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
     if (turnstileEnabled && !turnstileToken) {
-      setError("Please complete the Cloudflare verification challenge.");
+      setError("Please complete the verification check.");
       return;
     }
     setBusy(true);
